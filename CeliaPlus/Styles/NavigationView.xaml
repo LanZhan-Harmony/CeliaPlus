@@ -479,10 +479,10 @@
                                           Grid.Row="6"
                                           Margin="0,-7,0,8">
                                         <Grid.RowDefinitions>
-                                            <RowDefinition Height="Auto" MinHeight="{ThemeResource RailNavigationViewItemOnLeftMinHeight}"/>
-                                            <!--  MenuItems  -->
                                             <RowDefinition Height="*" MinHeight="21"/>
-                                            <!--  Fill spacing  -->
+                                            <!--  MenuItems  -->
+                                            <RowDefinition Height="Auto"/>
+                                            <!--  Separator if overflow  -->
                                             <RowDefinition Height="Auto" MinHeight="{ThemeResource RailNavigationViewItemOnLeftMinHeight}"/>
                                             <!--  FooterItems  -->
                                             <RowDefinition Height="Auto"/>
@@ -491,7 +491,7 @@
 
                                         <!--  MenuItems  -->
                                         <ItemsRepeaterScrollHost Margin="0,12,0,0" HorizontalAlignment="Stretch"
-                                                                 VerticalAlignment="Center">
+                                                                 VerticalAlignment="Stretch">
                                             <ScrollViewer x:Name="MenuItemsScrollViewer"
                                                           TabNavigation="Local"
                                                           VerticalScrollBarVisibility="Auto">
@@ -511,7 +511,6 @@
                                         <!--  FooterItems  -->
                                         <ItemsRepeaterScrollHost Grid.Row="2">
                                             <ScrollViewer x:Name="FooterItemsScrollViewer"
-                                                          VerticalAnchorRatio="1"
                                                           VerticalScrollBarVisibility="Disabled"
                                                           VerticalScrollMode="Disabled">
                                                 <ItemsRepeater x:Name="FooterMenuItemsHost" AutomationProperties.AccessibilityView="Content"/>
@@ -753,7 +752,7 @@
                                         <Setter Target="Backplate.Background" Value="{ThemeResource RailNavigationViewItemBackgroundPointerOver}"/>
                                         <Setter Target="Icon.Foreground" Value="{ThemeResource RailNavigationViewItemForegroundPointerOver}"/>
                                         <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource RailNavigationViewItemForegroundPointerOver}"/>
-                                        <Setter Target="Icon.(AnimatedIcon.State)" Value="PointerOverOff"/>
+                                        <Setter Target="Icon.(AnimatedIcon.State)" Value="PointerOver"/>
                                     </VisualState.Setters>
                                 </VisualState>
                                 <VisualState x:Name="Pressed">
@@ -761,7 +760,7 @@
                                         <Setter Target="Backplate.Background" Value="{ThemeResource RailNavigationViewItemBackgroundPressed}"/>
                                         <Setter Target="Icon.Foreground" Value="{ThemeResource RailNavigationViewItemForegroundPressed}"/>
                                         <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource RailNavigationViewItemForegroundPressed}"/>
-                                        <Setter Target="Icon.(AnimatedIcon.State)" Value="PressedOff"/>
+                                        <Setter Target="Icon.(AnimatedIcon.State)" Value="Pressed"/>
                                     </VisualState.Setters>
                                 </VisualState>
                                 <VisualState x:Name="Selected">
@@ -770,7 +769,7 @@
                                         <Setter Target="Icon.Foreground" Value="{ThemeResource RailNavigationViewItemForegroundSelected}"/>
                                         <!--  Store: Customized  -->
                                         <!--<Setter Target="ContentPresenter.Foreground" Value="{ThemeResource RailNavigationViewItemForegroundSelected}" />-->
-                                        <Setter Target="Icon.(AnimatedIcon.State)" Value="NormalOn"/>
+                                        <Setter Target="Icon.(AnimatedIcon.State)" Value="Normal"/>
                                         <Setter Target="Icon.Foreground" Value="{ThemeResource NavigationViewSelectionIndicatorForeground}"/>
                                         <Setter Target="ContentPresenter.Visibility" Value="Collapsed"/>
                                         <Setter Target="UnselectedIconBox.Opacity" Value="0"/>
@@ -783,7 +782,7 @@
                                         <Setter Target="Icon.Foreground" Value="{ThemeResource RailNavigationViewItemForegroundSelectedPointerOver}"/>
                                         <!--  Store: Customized  -->
                                         <!--<Setter Target="ContentPresenter.Foreground" Value="{ThemeResource RailNavigationViewItemForegroundSelectedPointerOver}" />-->
-                                        <Setter Target="Icon.(AnimatedIcon.State)" Value="PointerOverOn"/>
+                                        <Setter Target="Icon.(AnimatedIcon.State)" Value="PointerOver"/>
                                         <Setter Target="Icon.Foreground" Value="{ThemeResource NavigationViewSelectionIndicatorForeground}"/>
                                         <Setter Target="ContentPresenter.Visibility" Value="Collapsed"/>
                                         <Setter Target="UnselectedIconBox.Opacity" Value="0"/>
@@ -796,7 +795,7 @@
                                         <Setter Target="Icon.Foreground" Value="{ThemeResource RailNavigationViewItemForegroundSelectedPressed}"/>
                                         <!--  Store: Customized  -->
                                         <!--<Setter Target="ContentPresenter.Foreground" Value="{ThemeResource RailNavigationViewItemForegroundSelectedPressed}" />-->
-                                        <Setter Target="Icon.(AnimatedIcon.State)" Value="PressedOn"/>
+                                        <Setter Target="Icon.(AnimatedIcon.State)" Value="Pressed"/>
                                         <Setter Target="Icon.Foreground" Value="{ThemeResource NavigationViewSelectionIndicatorForeground}"/>
                                         <Setter Target="ContentPresenter.Visibility" Value="Collapsed"/>
                                         <Setter Target="UnselectedIconBox.Opacity" Value="0"/>
@@ -874,7 +873,7 @@
                                 <!--  Store: Added Grid.RowDefinitions & Removed Grid.ColumnDefinitions  -->
                                 <Grid.RowDefinitions>
                                     <RowDefinition/>
-                                    <RowDefinition/>
+                                    <RowDefinition Height="20"/>
                                     <RowDefinition Height="Auto"/>
                                     <RowDefinition/>
                                 </Grid.RowDefinitions>
@@ -888,14 +887,21 @@
                                 <!--<Border x:Name="IconColumn" Width="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TemplateSettings.LatestIconColumnWidth}">-->
                                 <ContentPresenter x:Name="Icon"
                                                   Grid.Row="1"
-                                                  Height="20"
+                                                  Width="20" Height="20"
                                                   Margin="{ThemeResource NavigationViewItemOnLeftIconBoxMargin}"
+                                                  HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"
                                                   HorizontalContentAlignment="Stretch"
                                                   VerticalContentAlignment="Stretch"
                                                   animations:Implicit.Animations="{StaticResource RailNavigationIconImplicitOffsetAnimation}"
-                                                  AnimatedIcon.State="NormalOff"
+                                                  AnimatedIcon.State="Normal"
                                                   Content="{TemplateBinding Icon}"
-                                                  Foreground="{ThemeResource RailNavigationIconForegroundBrush}"/>
+                                                  Foreground="{ThemeResource RailNavigationIconForegroundBrush}"
+                                                  UseLayoutRounding="True">
+                                    <ContentPresenter.RenderTransform>
+                                        <TranslateTransform Y="3"/>
+                                    </ContentPresenter.RenderTransform>
+                                </ContentPresenter>
                                 <!--</Border>-->
 
                                 <Viewbox x:Name="UnselectedIconBox"
