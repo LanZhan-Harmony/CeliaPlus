@@ -1,33 +1,35 @@
 using System;
-using Microsoft.UI.Xaml;
+using System.Collections.ObjectModel;
+using CeliaPlus.Contracts.Services;
+using CeliaPlus.Models;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Input;
 using Windows.ApplicationModel;
-using Windows.Storage;
 
 namespace CeliaPlus.Pages;
 
-public sealed partial class SettingsPage : Page
+internal sealed partial class SettingsPage : Page
 {
-    public bool IsHiddenItemsVisible
-    {
-        get;
-        set
-        {
-            field = value;
-            Data.MainWindow.IsHiddenItemsVisible = value
-                ? Visibility.Visible
-                : Visibility.Collapsed;
-            SaveToSettingAsync();
-        }
-    } = false;
+    private string VersionDescription { get; }
 
-    public SettingsPage()
+    public SettingsPage(IModelSettingsService modelSettingsService)
     {
-        LoadFromSettingAsync();
+        Models = modelSettingsService.Models;
+        VersionDescription = GetVersionDescription();
         InitializeComponent();
     }
 
-    private string GetVersionDescription()
+    internal ObservableCollection<ModelDefinition> Models { get; }
+
+    private void ModelDefinitionTemplateGrid_Tapped(object sender, TappedRoutedEventArgs e)
+    {
+        if (sender is Grid { DataContext: ModelDefinition modelDefinition })
+        {
+            modelDefinition.IsEnabled = !modelDefinition.IsEnabled;
+        }
+    }
+
+    private static string GetVersionDescription()
     {
         var packageVersion = Package.Current.Id.Version;
         var version = new Version(
@@ -37,23 +39,5 @@ public sealed partial class SettingsPage : Page
             packageVersion.Revision
         );
         return $"版本 {version.Major}.{version.Minor}.{version.Build}.{version.Revision}";
-    }
-
-    private void LoadFromSettingAsync()
-    {
-        var localSettings = ApplicationData.Current.LocalSettings;
-        if (
-            localSettings.Values.TryGetValue("IsHiddenItemsVisible", out var value)
-            && value is bool isVisible
-        )
-        {
-            IsHiddenItemsVisible = isVisible;
-        }
-    }
-
-    private void SaveToSettingAsync()
-    {
-        var localSettings = ApplicationData.Current.LocalSettings;
-        localSettings.Values["IsHiddenItemsVisible"] = IsHiddenItemsVisible;
     }
 }

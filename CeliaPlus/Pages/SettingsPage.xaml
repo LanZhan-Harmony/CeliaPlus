@@ -5,23 +5,82 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="using:CeliaPlus.Pages"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:models="using:CeliaPlus.Models"
       xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
+      xmlns:ui="using:CommunityToolkit.WinUI"
       mc:Ignorable="d">
 
-    <StackPanel>
-        <TextBlock Margin="{StaticResource NavigationViewHeaderMargin}"
+    <Page.Resources>
+        <DataTemplate x:Key="ModelDefinitionTemplate" x:DataType="models:ModelDefinition">
+            <Grid MinHeight="52"
+                  Padding="8,4"
+                  Background="Transparent"
+                  Tapped="ModelDefinitionTemplateGrid_Tapped">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="32"/>
+                </Grid.ColumnDefinitions>
+                <CheckBox Grid.Column="0"
+                          HorizontalAlignment="Stretch"
+                          HorizontalContentAlignment="Left"
+                          IsChecked="{x:Bind IsEnabled, Mode=TwoWay}"
+                          IsHitTestVisible="False">
+                    <TextBlock Text="{x:Bind DisplayName}"/>
+                </CheckBox>
+                <FontIcon Grid.Column="1"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"
+                          FontSize="16" Glyph="&#xE8CB;"
+                          Opacity="0.7" ToolTipService.ToolTip="调整顺序"/>
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <VisualState x:Name="Narrow">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="0"/>
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="TitleText.Margin" Value="16,36,16,0"/>
+                        <Setter Target="ContentText.Margin" Value="16,32,16,0"/>
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Normal">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="641"/>
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="TitleText.Margin" Value="56,36,56,0"/>
+                        <Setter Target="ContentPanel.Margin" Value="56,32,56,0"/>
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+        <TextBlock x:Name="TitleText"
+                   Grid.Row="0"
                    Style="{StaticResource TitleLargeTextBlockStyle}"
                    Text="设置"/>
-        <ScrollViewer>
-            <StackPanel Margin="56,32,56,0" Spacing="4">
-                <toolkit:SettingsCard Header="启用在中国大陆不可用的模型">
-                    <toolkit:SettingsCard.HeaderIcon>
-                        <FontIcon Glyph="&#xF49A;"/>
-                    </toolkit:SettingsCard.HeaderIcon>
-                    <ToggleSwitch IsOn="{x:Bind IsHiddenItemsVisible, Mode=TwoWay}"/>
-                </toolkit:SettingsCard>
-                <toolkit:SettingsExpander Description="© 2025 Untamed Corporation。保留所有权利。" Header="小艺+">
-                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind GetVersionDescription()}"/>
+        <ScrollViewer Grid.Row="1" Padding="0,0,0,16">
+            <StackPanel x:Name="ContentPanel" Spacing="18">
+                <StackPanel Spacing="2">
+                    <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="模型管理"/>
+                    <ListView x:Name="ModelsListView"
+                              ui:ListViewExtensions.AlternateColor="{ThemeResource LayerOnMicaBaseAltFillColorDefaultBrush}"
+                              AllowDrop="True" CanDragItems="True"
+                              CanReorderItems="True"
+                              ItemTemplate="{StaticResource ModelDefinitionTemplate}"
+                              ItemsSource="{x:Bind Models}"
+                              SelectionMode="None"/>
+                </StackPanel>
+                <toolkit:SettingsExpander Description="© 2026 Untamed Corporation。保留所有权利。" Header="小艺+">
+                    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind VersionDescription}"/>
                     <toolkit:SettingsExpander.HeaderIcon>
                         <ImageIcon Source="/Assets/WindowIcon.ico"/>
                     </toolkit:SettingsExpander.HeaderIcon>
@@ -35,5 +94,5 @@
                 </toolkit:SettingsExpander>
             </StackPanel>
         </ScrollViewer>
-    </StackPanel>
+    </Grid>
 </Page>
