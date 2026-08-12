@@ -5,7 +5,7 @@ using CeliaPlus.Models;
 using CeliaPlus.Pages;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Animation;
-using Windows.Storage;
+using Microsoft.Windows.Storage;
 
 namespace CeliaPlus.Services;
 
@@ -154,7 +154,7 @@ internal sealed class NavigationService : INavigationService
 
     private void LoadCurrentPage()
     {
-        var localSettings = ApplicationData.Current.LocalSettings;
+        var localSettings = ApplicationData.GetDefault().LocalSettings;
         if (
             localSettings.Values.TryGetValue(CurrentPageSettingKey, out var value)
             && value is string pageKey
@@ -168,7 +168,8 @@ internal sealed class NavigationService : INavigationService
     {
         if (CurrentPageKey is not null)
         {
-            ApplicationData.Current.LocalSettings.Values[CurrentPageSettingKey] = CurrentPageKey;
+            ApplicationData.GetDefault().LocalSettings.Values[CurrentPageSettingKey] =
+                CurrentPageKey;
         }
     }
 }

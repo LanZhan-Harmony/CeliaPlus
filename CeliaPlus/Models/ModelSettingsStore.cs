@@ -3,7 +3,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Windows.Storage;
+using Microsoft.Windows.Storage;
 
 namespace CeliaPlus.Models;
 
@@ -15,7 +15,8 @@ internal static class ModelSettingsStore
     internal static ObservableCollection<ModelDefinition> Load()
     {
         var models = ModelCatalog.CreateDefault();
-        var localSettings = ApplicationData.Current.LocalSettings;
+        var localSettings = ApplicationData.GetDefault().LocalSettings;
+        ;
         var legacySetting = localSettings.Values.TryGetValue(
             LegacyHiddenItemsSettingKey,
             out var value
@@ -49,7 +50,7 @@ internal static class ModelSettingsStore
         var storedModels = models
             .Select(model => new StoredModel { Key = model.Key, IsEnabled = model.IsEnabled })
             .ToList();
-        var localSettings = ApplicationData.Current.LocalSettings;
+        var localSettings = ApplicationData.GetDefault().LocalSettings;
         localSettings.Values[ModelsSettingKey] = JsonSerializer.Serialize(
             storedModels,
             ModelSettingsJsonContext.Default.ListStoredModel

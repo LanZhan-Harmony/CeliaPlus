@@ -5,14 +5,14 @@
   <ItemGroup>
     <PackageVersion Include="CommunityToolkit.WinUI.Animations" Version="8.2.251219" />
     <PackageVersion Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.2.251219" />
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.10" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.11" />
     <PackageVersion Include="Microsoft.WindowsAppSDK" Version="2.3.1" />
     <PackageVersion Include="Microsoft.WindowsAppSDK.AI" Version="2.3.4" />
     <PackageVersion Include="Microsoft.WindowsAppSDK.ML" Version="2.1.74" />
-    <PackageVersion Include="Microsoft.WindowsAppSDK.WinUI" Version="2.3.0" />
+    <PackageVersion Include="Microsoft.WindowsAppSDK.WinUI" Version="2.3.2" />
     <PackageVersion Include="Microsoft.WindowsAppSDK.DWrite" Version="2.1.0" />
     <PackageVersion Include="Microsoft.WindowsAppSDK.Runtime" Version="2.3.1" />
     <PackageVersion Include="Microsoft.WindowsAppSDK.Widgets" Version="2.0.5" />
-    <PackageVersion Include="Microsoft.Windows.AI.MachineLearning" Version="2.1.74" />
+    <PackageVersion Include="Microsoft.Windows.AI.MachineLearning" Version="2.2.12" />
   </ItemGroup>
 </Project>

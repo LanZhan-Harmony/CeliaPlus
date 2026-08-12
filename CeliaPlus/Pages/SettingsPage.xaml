@@ -31,7 +31,7 @@
                           HorizontalAlignment="Center"
                           VerticalAlignment="Center"
                           FontSize="16" Glyph="&#xE8CB;"
-                          Opacity="0.7" ToolTipService.ToolTip="调整顺序"/>
+                          ToolTipService.ToolTip="拖动以调整顺序"/>
             </Grid>
         </DataTemplate>
     </Page.Resources>
