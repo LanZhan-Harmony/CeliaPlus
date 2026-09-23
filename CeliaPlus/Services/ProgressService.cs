@@ -5,33 +5,29 @@ namespace CeliaPlus.Services;
 
 internal sealed class ProgressService : IProgressService
 {
-    private int _activeOperationCount;
-
-    public bool IsActive => _activeOperationCount > 0;
+    public bool IsActive { get; private set; }
 
     public event EventHandler? StateChanged;
 
     public void Start()
     {
-        var wasActive = IsActive;
-        _activeOperationCount++;
-        if (!wasActive)
-        {
-            StateChanged?.Invoke(this, EventArgs.Empty);
-        }
-    }
-
-    public void Stop()
-    {
-        if (_activeOperationCount == 0)
+        if (IsActive)
         {
             return;
         }
 
-        _activeOperationCount--;
+        IsActive = true;
+        StateChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    public void Stop()
+    {
         if (!IsActive)
         {
-            StateChanged?.Invoke(this, EventArgs.Empty);
+            return;
         }
+
+        IsActive = false;
+        StateChanged?.Invoke(this, EventArgs.Empty);
     }
 }

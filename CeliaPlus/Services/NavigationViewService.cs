@@ -83,10 +83,7 @@ internal sealed class NavigationViewService(
 
     private void OnNavigated(object? sender, EventArgs args)
     {
-        if (_navigationView is not null)
-        {
-            _navigationView.SelectedItem = GetSelectedItem(navigationService.CurrentPageKey);
-        }
+        _navigationView?.SelectedItem = GetSelectedItem(navigationService.CurrentPageKey);
     }
 
     private void RebuildNavigationMenu()

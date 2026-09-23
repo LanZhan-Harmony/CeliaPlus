@@ -11,7 +11,6 @@ namespace CeliaPlus;
 internal sealed partial class MainWindow : Window, INotifyPropertyChanged
 {
     private readonly UISettings _settings;
-    private readonly INavigationService _navigationService;
     private readonly INavigationViewService _navigationViewService;
     private readonly IProgressService _progressService;
     private bool _isProgressRingActive;
@@ -22,7 +21,6 @@ internal sealed partial class MainWindow : Window, INotifyPropertyChanged
         IProgressService progressService
     )
     {
-        _navigationService = navigationService;
         _navigationViewService = navigationViewService;
         _progressService = progressService;
 

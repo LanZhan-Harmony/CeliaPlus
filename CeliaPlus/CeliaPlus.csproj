@@ -1,7 +1,7 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetFramework>net11.0-windows10.0.26100.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
     <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
     <RootNamespace>CeliaPlus</RootNamespace>
@@ -14,6 +14,7 @@
     <WinUISDKReferences>false</WinUISDKReferences>
     <EnableMsixTooling>true</EnableMsixTooling>
     <Nullable>enable</Nullable>
+    <IsAotCompatible>True</IsAotCompatible>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <LangVersion>preview</LangVersion>
   </PropertyGroup>
@@ -81,7 +82,6 @@
   <!-- Publish Properties -->
   <PropertyGroup>
     <DefaultLanguage>zh-cn</DefaultLanguage>
-    <IsAotCompatible>True</IsAotCompatible>
     <PublishAot>True</PublishAot>
     <WindowsAppSDKSelfContained>True</WindowsAppSDKSelfContained>
     <GenerateAppInstallerFile>False</GenerateAppInstallerFile>
@@ -93,4 +93,15 @@
     <AppxBundle>Never</AppxBundle>
     <HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
   </PropertyGroup>
+
+  <!-- Keep only Simplified and Traditional Chinese Windows App SDK MUI files. -->
+  <Target Name="FilterNonChineseWindowsAppSDKMuiFiles"
+          AfterTargets="AddMicrosoftWindowsAppSDKPayloadFilesFromComponents">
+    <ItemGroup>
+      <MicrosoftWindowsAppSDKFiles Remove="@(MicrosoftWindowsAppSDKFiles)"
+                                    Condition="'%(MicrosoftWindowsAppSDKFiles.Extension)' == '.mui' and '%(MicrosoftWindowsAppSDKFiles.RecursiveDir)' != 'zh-CN\'" />
+      <None Remove="@(None)"
+            Condition="'%(None.Extension)' == '.mui' and !$([System.String]::Copy('%(None.Link)').StartsWith('zh-CN\'))" />
+    </ItemGroup>
+  </Target>
 </Project>
