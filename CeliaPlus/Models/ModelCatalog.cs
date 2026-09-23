@@ -8,7 +8,11 @@ internal static class ModelCatalog
     {
         return
         [
-            new("Celia", "小艺", "https://xiaoyi.huawei.com", "Assets/AI/Celia.png", true),
+            new("Celia",
+                "小艺",
+                "https://xiaoyi.huawei.com",
+                "Assets/AI/Celia.png",
+                true),
             new(
                 "DeepSeek",
                 "DeepSeek",
@@ -32,10 +36,26 @@ internal static class ModelCatalog
                 true,
                 "Assets/AI/Zai-Dark.png"
             ),
-            new("QingYan", "智谱清言", "https://chatglm.cn", "Assets/AI/QingYan.png", true),
-            new("MiniMax", "MiniMax", "https://agent.minimaxi.com", "Assets/AI/MiniMax.png", true),
-            new("DouBao", "豆包", "https://www.doubao.com", "Assets/AI/DouBao.png", true),
-            new("Qwen", "通义千问", "https://chat.qwen.ai", "Assets/AI/Qwen.png", true),
+            new("QingYan",
+                "智谱清言",
+                "https://chatglm.cn",
+                "Assets/AI/QingYan.png",
+                true),
+            new("MiniMax",
+                "MiniMax",
+                "https://agent.minimaxi.com",
+                "Assets/AI/MiniMax.png",
+                true),
+            new("DouBao",
+                "豆包",
+                "https://www.doubao.com",
+                "Assets/AI/DouBao.png",
+                true),
+            new("Qwen",
+                "通义千问",
+                "https://chat.qwen.ai",
+                "Assets/AI/Qwen.png",
+                true),
             new(
                 "Copilot",
                 "Copilot",
@@ -51,7 +71,11 @@ internal static class ModelCatalog
                 false,
                 "Assets/AI/ChatGPT-Dark.png"
             ),
-            new("Gemini", "Gemini", "https://gemini.google.com", "Assets/AI/Gemini.png", false),
+            new("Gemini",
+                "Gemini",
+                "https://gemini.google.com",
+                "Assets/AI/Gemini.png",
+                false),
             new(
                 "GoogleAIStudio",
                 "Google AI Studio",
@@ -67,7 +91,11 @@ internal static class ModelCatalog
                 "Assets/AI/GeminiNotebook.png",
                 false
             ),
-            new("Claude", "Claude", "https://claude.ai", "Assets/AI/Claude.png", false),
+            new("Claude",
+                "Claude",
+                "https://claude.ai",
+                "Assets/AI/Claude.png",
+                false),
             new(
                 "Grok",
                 "Grok",

@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net11.0-windows10.0.26100.0</TargetFramework>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
     <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
     <RootNamespace>CeliaPlus</RootNamespace>
@@ -95,13 +95,10 @@
   </PropertyGroup>
 
   <!-- Keep only Simplified and Traditional Chinese Windows App SDK MUI files. -->
-  <Target Name="FilterNonChineseWindowsAppSDKMuiFiles"
-          AfterTargets="AddMicrosoftWindowsAppSDKPayloadFilesFromComponents">
+  <Target Name="FilterNonChineseWindowsAppSDKMuiFiles" AfterTargets="AddMicrosoftWindowsAppSDKPayloadFilesFromComponents">
     <ItemGroup>
-      <MicrosoftWindowsAppSDKFiles Remove="@(MicrosoftWindowsAppSDKFiles)"
-                                    Condition="'%(MicrosoftWindowsAppSDKFiles.Extension)' == '.mui' and '%(MicrosoftWindowsAppSDKFiles.RecursiveDir)' != 'zh-CN\'" />
-      <None Remove="@(None)"
-            Condition="'%(None.Extension)' == '.mui' and !$([System.String]::Copy('%(None.Link)').StartsWith('zh-CN\'))" />
+      <MicrosoftWindowsAppSDKFiles Remove="@(MicrosoftWindowsAppSDKFiles)" Condition="'%(MicrosoftWindowsAppSDKFiles.Extension)' == '.mui' and '%(MicrosoftWindowsAppSDKFiles.RecursiveDir)' != 'zh-CN\'" />
+      <None Remove="@(None)" Condition="'%(None.Extension)' == '.mui' and !$([System.String]::Copy('%(None.Link)').StartsWith('zh-CN\'))" />
     </ItemGroup>
   </Target>
 </Project>
